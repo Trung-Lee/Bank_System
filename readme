@@ -1,0 +1,15 @@
+1. Cấp độ INFO (Thông tin luồng nghiệp vụ)
+- Lý do chọn: Sử dụng để theo dõi các luồng hoạt động bình thường và trạng thái sức khỏe của hệ thống. Giúp người đọc log nắm được tiến trình ứng dụng đang chạy mà không bị nhiễu bởi các chi tiết kỹ thuật sâu.
+- Điểm dữ liệu ghi lại: Trạng thái bắt đầu đọc dữ liệu; Trạng thái tạo mới thành công (Tên khách hàng, Số tài khoản); Các giao dịch nạp/rút tiền thành công (Loại giao dịch, Số tiền, Trạng thái hoàn tất).
+
+2. Cấp độ WARN (Cảnh báo)
+- Lý do chọn: Ghi nhận các sự kiện bất thường, vi phạm luồng nghiệp vụ nhưng hệ thống đã lường trước và xử lý được, không làm sập chương trình.
+- Điểm dữ liệu ghi lại: Hành vi nạp số tiền không hợp lệ (InvalidFundingAmountException); Giao dịch rút tiền thất bại do số dư không đủ (InsufficientFundsException).
+
+3. Cấp độ ERROR (Lỗi nghiêm trọng)
+- Lý do chọn: Ghi lại các ngoại lệ (Exceptions) khiến một tác vụ bị thất bại hoàn toàn. Đây là các log cần lập trình viên chú ý ngay lập tức để khắc phục sự cố.
+- Điểm dữ liệu ghi lại: Các lỗi xảy ra trong khối catch (ví dụ: lỗi đọc file I/O, lỗi parse dữ liệu sai định dạng); Bắt buộc đính kèm Stack Trace chi tiết của đối tượng Exception để dễ dàng truy vết nguyên nhân gốc rễ (trace bug).
+
+4. Cấp độ DEBUG (Gỡ lỗi - Tùy chọn)
+- Lý do chọn: Lưu vết chi tiết dòng chảy dữ liệu ngầm. Cấp độ này chỉ được bật trong quá trình Development để lập trình viên dò lỗi.
+- Điểm dữ liệu ghi lại: Giá trị của các biến trung gian trong vòng lặp hoặc các tham số đầu vào của hàm trước khi xử lý.
